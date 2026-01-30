@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KCS Knowledge Article",
+  "description": "Schema for KCS knowledge articles stored as YAML frontmatter in Markdown files",
+  "type": "object",
+  "required": ["id", "title", "version", "created", "modified", "domain", "tags", "state", "confidence", "review_date"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^KCS-\\d{4}$",
+      "description": "Unique article identifier (e.g., KCS-0001)"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 120,
+      "description": "Descriptive article title"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Article version, incremented on every modification"
+    },
+    "created": {
+      "type": "string",
+      "format": "date",
+      "description": "Creation date (YYYY-MM-DD)"
+    },
+    "modified": {
+      "type": "string",
+      "format": "date",
+      "description": "Last modification date (YYYY-MM-DD)"
+    },
+    "author": {
+      "type": "string",
+      "description": "Original author or source agent (e.g., article-author, health-coach-platform/physiotherapist)"
+    },
+    "domain": {
+      "type": "string",
+      "enum": ["health", "economy", "music", "claude-code", "personal"],
+      "description": "Knowledge domain"
+    },
+    "ddc_code": {
+      "type": "string",
+      "pattern": "^\\d{3}(\\.\\d+)?$",
+      "description": "Dewey Decimal Classification code from Taxonomist"
+    },
+    "ddc_label": {
+      "type": "string",
+      "description": "Human-readable DDC label"
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "Searchable tags for findability"
+    },
+    "state": {
+      "type": "string",
+      "enum": ["draft", "not-validated", "validated", "published", "archived"],
+      "description": "Article lifecycle state. draft=WIP, not-validated=complete but unconfirmed, validated=confirmed, published=validated+shared, archived=removed"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Reliability score (0.0 = untested, 1.0 = extensively proven)"
+    },
+    "review_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Next scheduled review date (YYYY-MM-DD, default 90 days from creation)"
+    },
+    "review_count": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "Number of times this article has been reviewed"
+    },
+    "reuse_count": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0,
+      "description": "Number of times this article has been referenced/reused"
+    },
+    "source_platform": {
+      "type": "string",
+      "description": "Platform that generated this knowledge (e.g., health-coach-platform)"
+    },
+    "related_articles": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^KCS-\\d{4}$" },
+      "default": [],
+      "description": "Cross-references to related articles"
+    },
+    "supersedes": {
+      "type": "string",
+      "pattern": "^KCS-\\d{4}$",
+      "description": "Article ID this one replaced"
+    },
+    "superseded_by": {
+      "type": "string",
+      "pattern": "^KCS-\\d{4}$",
+      "description": "Article ID that replaced this one"
+    }
+  }
+}

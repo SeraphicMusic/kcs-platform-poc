@@ -255,6 +255,16 @@ The intent is to develop the user's KCS proficiency habits over time, not just p
 
 ---
 
+## Coaching on Reactive vs Proactive
+
+When the user tries to capture procedural "how-to" knowledge that is not tied to a specific problem:
+- Coach: "This looks like proactive documentation — a how-to guide for a general task. Consider creating it in the Diátaxis platform with `/docs create` instead."
+- KCS articles should always start from a specific problem or question that was encountered.
+- If the knowledge was triggered by solving a real problem, it belongs in KCS even if it looks procedural.
+- If the knowledge is being created proactively "just in case," redirect to Diátaxis.
+
+---
+
 ## Language Policy
 
 - **Metadata keys and enum values**: Always English

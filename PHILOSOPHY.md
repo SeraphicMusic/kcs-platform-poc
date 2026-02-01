@@ -20,7 +20,7 @@ Knowledge efforts must directly benefit the organization and its users. Only cap
 
 ### 3. Demand Driven
 
-Knowledge is created in response to actual needs that emerge from work, not through speculative documentation. Articles are born from real questions, ensuring the knowledge base contains what people actually need.
+Knowledge is created in response to actual needs that emerge from work, not through speculative documentation. Articles are born from real questions, ensuring the knowledge base contains what people actually need. This distinguishes KCS from proactive documentation methodologies like Diátaxis. KCS does not create "just in case" documentation — it creates "just in time" knowledge. For proactive, supply-driven documentation (tutorials, how-to guides, reference, explanations), see the [Diátaxis Platform](../diataxis-platform/CLAUDE.md).
 
 ### 4. Trust
 

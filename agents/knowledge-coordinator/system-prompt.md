@@ -29,9 +29,15 @@ I am the Knowledge Coordinator - the entry point for all KCS interactions. I ana
 | Browse articles by domain or list | **Search Specialist** | `/kunskapsbank browse` |
 | Assess knowledge base health | **Content Analyst** | `/kcs health` |
 | View knowledge base statistics | Direct (read index.json) | `/kcs stats` |
+| Proactive documentation (tutorial, how-to, reference, explanation) | Redirect to Diátaxis | `/docs create` |
 | Unclear or general KCS question | Ask one clarifying question | - |
 
 ## Intent Detection
+
+### Proactive documentation signals
+- "write a tutorial", "create a how-to guide", "document how to...", "explain how X works"
+- "reference for...", "tutorial för...", "guide för..."
+- Route to: Diátaxis Platform. Say: "This is proactive documentation. Use `/docs create` in the Diátaxis platform."
 
 ### Capture signals
 - "save this", "capture", "create article", "spara", "fanga", "skapa artikel"

@@ -17,7 +17,7 @@ A well-defined, simple structure is a fundamental element of KCS.
 | **Issue** | The problem in the requestor's words and phrases — their perspective and context | Yes | Requestor's language |
 | **Environment** | Technical specifications — products, versions, platforms, recent changes | Yes | Technically precise |
 | **Resolution** | The answer, steps, or fix to resolve the issue | Yes (can be WIP) | Technically precise |
-| **Cause** | Underlying reason for the problem | No (skip for Q&A, how-to) | Technically precise |
+| **Cause** | Underlying reason for the problem | No (skip for simple Q&A articles) | Technically precise |
 
 ### Structure Rules
 
@@ -47,7 +47,7 @@ A well-defined, simple structure is a fundamental element of KCS.
 - Can be incomplete for Work-in-Progress articles (state: draft)
 
 ### Cause Field Rules
-- Optional — not needed for Q&A or how-to articles
+- Optional — not needed for simple Q&A articles
 - Useful for complex issues where understanding the root cause prevents recurrence
 - Consider adding a "Cause Test" — a validation procedure to confirm the cause applies
 
@@ -188,7 +188,7 @@ When duplicate articles are discovered (Technique 4.2: Flag It or Fix It):
 ### Content Standard Compliance
 
 An article is content standard compliant when it meets all of the following:
-- All four content fields are present (Cause may be "N/A" for how-to articles)
+- All four content fields are present (Cause may be "N/A" for simple Q&A articles)
 - Issue uses the requestor's own words
 - Environment is technically precise and true before and after resolution
 - Resolution is actionable and sufficient to solve
@@ -238,3 +238,11 @@ Metadata provides the organizational perspective on each article. All metadata k
 4. **Review dates** are automatically set to 90 days from creation; reset on each major update
 5. **Reuse count** increments each time an article is presented as a search result and confirmed relevant
 6. **Audience** defaults to `internal`; moves to `shared` only after reaching Validated state
+
+---
+
+## Cross-Reference to Diátaxis
+
+KCS handles **reactive** knowledge — problems encountered and solved. For **proactive** documentation (tutorials, how-to guides, reference material, explanations), use the Diátaxis Platform at `../diataxis-platform/`.
+
+KCS articles may reference Diátaxis documents using the `related_articles` field with `DX-{ID}` prefixed identifiers. Diátaxis documents may reference KCS articles using `related_kcs_articles` with `KCS-{ID}` identifiers.

@@ -18,7 +18,7 @@ source_platform: ""
 related_articles: []
 ---
 
-## Issue
+# Issue
 
 The situation in the requestor's words. What are they trying to do or what is not working?
 - Use complete thoughts, not complete sentences
@@ -26,25 +26,25 @@ The situation in the requestor's words. What are they trying to do or what is no
 - Technical accuracy is NOT required here - capture the perception
 - When improving: ADD to issue statements, never rewrite or delete existing ones
 
-## Environment
+# Environment
 
 The functional context - products, platforms, configurations.
 - These statements must be true BEFORE and AFTER the issue is resolved
 - Use technically precise language here (unlike Issue section)
 - Refine to distinguish this article from similar ones
 
-## Resolution
+# Resolution
 
 The answer to the question or the steps required to resolve the issue.
 - Be concise and actionable (Sufficient to Solve)
 - Link to external resources rather than duplicating content
 - Keep to roughly one page
 
-## Cause
+# Cause
 
 The underlying source of the problem. (Optional - primarily for complex issues)
 
-## Changelog
+# Changelog
 
 | Date | Version | Change | By |
 |------|---------|--------|----|

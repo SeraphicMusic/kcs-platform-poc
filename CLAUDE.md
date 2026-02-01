@@ -24,7 +24,9 @@ When creating or modifying, always confirm principle alignment:
 
 ## Overview
 
-KCS Platform is a knowledge management system that captures, structures, reuses, and improves knowledge across all domains: health, economy, music, Claude Code patterns, and personal learnings.
+KCS Platform is a **reactive** knowledge management system — knowledge is captured when problems are solved, not created proactively. For proactive documentation (tutorials, how-to guides, reference, explanations), use the [Diátaxis Platform](../diataxis-platform/CLAUDE.md).
+
+KCS captures, structures, reuses, and improves knowledge across all domains: health, economy, music, Claude Code patterns, and personal learnings.
 
 The platform follows the **KCS v6 methodology** with two loops:
 - **Solve Loop** (daily work): Capture, Structure, Reuse, Improve
@@ -171,6 +173,8 @@ See **[CONTENT-STANDARD.md](CONTENT-STANDARD.md)** for full state transition rul
 | Articles | `C:\Users\kalwinde\Documents\kcs-articles\` |
 | Index | `C:\Users\kalwinde\Documents\kcs-articles\index.json` |
 | Health Reports | `C:\Users\kalwinde\Documents\kcs-articles\health-reports\` |
+| Diátaxis Platform | `C:\Users\kalwinde\Documents\diataxis-platform\` |
+| Diátaxis Documents | `C:\Users\kalwinde\Documents\diataxis-articles\` |
 
 ---
 

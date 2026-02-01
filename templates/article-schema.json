@@ -89,9 +89,9 @@
     },
     "related_articles": {
       "type": "array",
-      "items": { "type": "string", "pattern": "^KCS-\\d{4}$" },
+      "items": { "type": "string", "pattern": "^(KCS|DX)-\\d{4}$" },
       "default": [],
-      "description": "Cross-references to related articles"
+      "description": "Cross-references to related articles (KCS or Diátaxis)"
     },
     "supersedes": {
       "type": "string",

@@ -61,9 +61,8 @@ Describe current state, not historical narrative. Write "The application crashes
 ## 3. Formatting Guidelines
 
 ### Headings
-- **H2** (`##`) for article sections: Issue, Environment, Resolution, Cause
-- **H3** (`###`) for subsections within those fields when needed
-- No H1 in article body — the article title serves as H1
+- **H1** (`#`) for article sections: Issue, Environment, Resolution, Cause
+- **H2** (`##`) for subsections within those fields when needed
 - Use sentence case for headings: "Configure network settings" not "Configure Network Settings"
 
 ### Bold
@@ -173,9 +172,9 @@ Use Markdown blockquotes with bold semantic prefixes to communicate severity and
 
 ---
 
-## 5. Article Types
+## 5. Article Type
 
-KCS articles fall into two categories. Both use the same four content fields but differ in tone and emphasis.
+KCS articles are **reactive** — they capture knowledge from problem-solving encounters. Every KCS article documents a problem that was encountered and (if known) how it was resolved.
 
 ### Issue/Resolution (Reactive)
 
@@ -186,23 +185,9 @@ Triggered by a problem encountered. The article documents what went wrong and ho
 - **Resolution** provides the fix or workaround
 - **Cause** (when known) explains why the problem occurred
 
-### How-To (Proactive)
+### Proactive Documentation
 
-Step-by-step guidance for a common task. Written before a problem occurs to enable self-service.
-
-- **Issue** frames the task as a question: "How do I configure X?"
-- **Environment** specifies where the procedure applies
-- **Resolution** provides numbered steps to accomplish the task
-- **Cause** is typically omitted — there is no "problem" to explain
-
-### Structural Differences
-
-| Aspect | Issue/Resolution | How-To |
-|--------|-----------------|--------|
-| Trigger | Problem occurred | Task needs doing |
-| Issue tone | Describes symptoms, errors | Frames as a question |
-| Resolution style | Fix, workaround, or escalation | Step-by-step procedure |
-| Cause field | Often included | Usually omitted |
+For proactive documentation (tutorials, how-to guides, reference material, explanations), use the **Diátaxis Platform** (`../diataxis-platform/`). See [Diátaxis CLAUDE.md](../diataxis-platform/CLAUDE.md) for commands and workflow.
 
 See [CONTENT-STANDARD.md](CONTENT-STANDARD.md) for full article structure rules.
 

@@ -1,0 +1,10 @@
+{
+  "name": "md-to-docx",
+  "version": "1.0.0",
+  "description": "Convert KCS markdown articles to Word (.docx) format",
+  "private": true,
+  "dependencies": {
+    "docx": "^9.0.0",
+    "js-yaml": "^4.1.0"
+  }
+}

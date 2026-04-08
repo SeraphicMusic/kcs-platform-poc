@@ -9,6 +9,7 @@ AI-driven knowledge management using KCS methodology to capture, structure, reus
 - **[PHILOSOPHY.md](PHILOSOPHY.md)** - KCS principles and core concepts
 - **[CONTENT-STANDARD.md](CONTENT-STANDARD.md)** - Article structure rules and content standards (Evolve Loop)
 - **[STYLE-GUIDE.md](STYLE-GUIDE.md)** - Writing and formatting rules for article content
+- **[DIAGNOSTIC-FRAMEWORK.md](DIAGNOSTIC-FRAMEWORK.md)** - Kepner-Tregoe diagnostic methodology (Solve Loop troubleshooting)
 
 All work must align with the **5 Pillars**: **[M]** Maintainable, **[Sus]** Sustainable, **[Sec]** Secure, **[Sca]** Scalable, **[I]** Intuitive.
 

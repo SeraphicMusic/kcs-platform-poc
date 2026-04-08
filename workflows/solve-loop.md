@@ -53,23 +53,30 @@ Techniques:
 
 ## Structured Problem Solving (Technique 6.1)
 
-When a problem needs solving through the Solve Loop, follow this four-step progression:
+When a problem needs solving through the Solve Loop, follow this progression. The diagnostic methodology is based on **Kepner-Tregoe Rational Process** — see **[DIAGNOSTIC-FRAMEWORK.md](../DIAGNOSTIC-FRAMEWORK.md)** for the full reference.
 
 ### Step 1: Preserve the Situation
 - Record the requestor's perspective literally
 - Like documenting a crime scene before investigation
 - Do not interpret or correct — capture the perception
+- This becomes the **problem statement**: one object + one deviation
 
 ### Step 2: Search the Knowledge Base
 - Search using the requestor's words and environment details
 - This often resolves the issue or provides valuable context
 - **Do not skip this step** — jumping to diagnosis risks missing existing knowledge
 
-### Step 3: Diagnostic Process
-- If searching yields no solution, begin diagnosis
-- Ask clarifying questions, use relevant tools
-- Continue searching as new information emerges
-- "Search early, search often — but not forever"
+### Step 3: Diagnose — Specify, Distinguish, Test
+If searching yields no solution, apply structured diagnostic thinking:
+
+1. **Specify the deviation** — Describe what IS happening vs. what COULD BE but IS NOT, in four dimensions: VAD (what), VAR (where), NÄR (when), OMFATTNING (extent)
+2. **Identify distinctions** — What is distinctive about the affected vs. unaffected? What changed in or around that distinction?
+3. **Generate and test possible causes** — For each candidate cause, ask: "If this is the true cause, does it explain all the IS and IS NOT facts?" Reject causes that require broad assumptions.
+4. **Verify** — Confirm the most probable cause through observation, experiment, or trying a fix and monitoring the result.
+
+Continue searching the knowledge base as new information emerges — "search early, search often — but not forever."
+
+For complex problems, use the full IS/IS NOT specification from the [Diagnostic Framework](../DIAGNOSTIC-FRAMEWORK.md). For simpler problems, abbreviated use (focusing on one or two dimensions) is appropriate. Use just enough of the process to find and confirm the true cause.
 
 ### Step 4: Collaborate
 - When internal resolution isn't possible, engage others

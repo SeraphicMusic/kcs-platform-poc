@@ -1,63 +1,35 @@
 {
-  "description": "Mapping of KCS domains to DDC codes for article classification",
+  "description": "Business-aligned domain mapping for Crayon team KCS articles",
+  "scope_note": "Articles live in Confluence (ZS, AKE, ASTS spaces). Domains here provide cross-cutting classification beyond the space — primary classifier is the space.",
   "domains": {
-    "health": {
-      "primary_ddc": "610",
-      "label": "Medicine & health",
+    "zendesk": {
+      "primary_space": "ZS",
+      "label": "Zendesk product knowledge",
       "sub_mappings": {
-        "nutrition": { "ddc": "613", "label": "Personal health & safety" },
-        "exercise": { "ddc": "613.7", "label": "Physical fitness" },
-        "psychology": { "ddc": "616.89", "label": "Mental health" },
-        "rehabilitation": { "ddc": "617", "label": "Surgery & related specialties" },
-        "cardiology": { "ddc": "616.1", "label": "Cardiovascular diseases" },
-        "neurology": { "ddc": "616.8", "label": "Nervous system diseases" },
-        "breathing": { "ddc": "612.2", "label": "Respiration" },
-        "longevity": { "ddc": "613", "label": "Personal health & safety" },
-        "addiction": { "ddc": "616.86", "label": "Substance abuse" }
+        "agent-access": "Agent provisioning, brands, group membership, restricted_agent flag",
+        "ticket-flow": "Triggers, automations, workflows, side conversations",
+        "suspended-tickets": "Spam triage, recovery, governance, unsubscribe flow",
+        "admin": "Roles, organizations, custom fields, schedules, schemes",
+        "reporting": "Views, audits, hygiene, KPIs"
       }
     },
-    "economy": {
-      "primary_ddc": "332",
-      "label": "Financial economics",
+    "atlassian-user-facing": {
+      "primary_space": "AKE",
+      "label": "End-user knowledge for JSM, Confluence, Tempo",
       "sub_mappings": {
-        "budgeting": { "ddc": "332.024", "label": "Personal finance" },
-        "investing": { "ddc": "332.6", "label": "Investment" },
-        "forecasting": { "ddc": "332.01", "label": "Financial forecasting" },
-        "tax": { "ddc": "336.2", "label": "Taxes" },
-        "salary": { "ddc": "331.2", "label": "Wages" }
+        "service-desk": "JSM portal usage, request types, SLAs as visible to end-users",
+        "confluence-user": "Page authoring, spaces, permissions, comments",
+        "tempo-user": "Time logging, worklog editing, weekly gap-fill"
       }
     },
-    "music": {
-      "primary_ddc": "780",
-      "label": "Music",
+    "atlassian-internal": {
+      "primary_space": "ASTS",
+      "label": "Internal team admin (Jira, JSM, Confluence configuration)",
       "sub_mappings": {
-        "production": { "ddc": "781.49", "label": "Recording & reproduction" },
-        "composition": { "ddc": "781.3", "label": "Composition" },
-        "lyrics": { "ddc": "782", "label": "Vocal music" },
-        "analysis": { "ddc": "781", "label": "General principles of music" },
-        "instruments": { "ddc": "784", "label": "Instruments & ensembles" }
-      }
-    },
-    "claude-code": {
-      "primary_ddc": "005",
-      "label": "Computer programming",
-      "sub_mappings": {
-        "skills": { "ddc": "005.1", "label": "Programming" },
-        "agents": { "ddc": "006.3", "label": "Artificial intelligence" },
-        "mcp": { "ddc": "005.3", "label": "Programs" },
-        "configuration": { "ddc": "005.1", "label": "Programming" },
-        "workflow": { "ddc": "005.1", "label": "Programming" },
-        "prompts": { "ddc": "006.3", "label": "Artificial intelligence" }
-      }
-    },
-    "personal": {
-      "primary_ddc": "000",
-      "label": "General knowledge",
-      "sub_mappings": {
-        "learning": { "ddc": "370", "label": "Education" },
-        "productivity": { "ddc": "650", "label": "Management" },
-        "tools": { "ddc": "004", "label": "Data processing" },
-        "windows": { "ddc": "005.4", "label": "Systems programming" }
+        "jira-config": "Schemes, fields, workflows, permissions, screens",
+        "jsm-config": "SLAs, queues, automations, request types, customer portals",
+        "confluence-admin": "Spaces, governance, app management, page restrictions",
+        "agent-platform": "AI agent setup, skills, SOPs, runtime, MCP configuration"
       }
     }
   }

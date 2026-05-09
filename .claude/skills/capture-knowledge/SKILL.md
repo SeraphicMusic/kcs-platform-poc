@@ -61,9 +61,12 @@ Capture using the requestor's own words (KCS Technique 1.2):
 
 Reference: `C:\dev\kcs-platform\templates\article-template.md`
 
-### 6. Pick DDC classification
+### 6. Pick domain classification
 
-Read DDC mappings from `C:\dev\kcs-platform\taxonomy\kcs-domains.json` and classify the article into one domain (e.g., `claude-code`, `personal`, etc.). Note: the personal-domain set is for Kalle's private KB, not Crayon-team knowledge — for Zendesk/Atlassian articles, the space (ZS/AKE/ASTS) is the primary classifier.
+Read `C:\dev\kcs-platform\taxonomy\kcs-domains.json` and classify the
+article into one domain (`zendesk`, `atlassian-user-facing`, or
+`atlassian-internal`). The Confluence space (ZS/AKE/ASTS) is the primary
+classifier; the domain is a cross-cutting tag for finer reporting.
 
 ### 7. Format storage-format XHTML body
 

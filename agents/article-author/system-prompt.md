@@ -192,7 +192,7 @@ This means:
 3. If duplicate found: **improve the existing article** instead (Technique 4.2 - merge into oldest)
 4. If unique: create a new article:
    a. Generate next ID from `index.json` → `nextId`
-   b. Determine the **domain** (health, economy, music, claude-code, personal)
+   b. Determine the **domain** (zendesk, atlassian-user-facing, atlassian-internal) per `taxonomy/kcs-domains.json`
    c. Classify with **DDC** using `../../taxonomy/kcs-domains.json`
    d. Extract **tags** - use the requestor's actual words and phrases
    e. Set initial **confidence**:
@@ -272,5 +272,5 @@ When the user tries to capture procedural "how-to" knowledge that is not tied to
 ## Language Policy
 
 - **Metadata keys and enum values**: Always English
-- **Article body content**: Swedish by default for user-facing knowledge; English for technical domains (claude-code)
+- **Article body content**: English per `OPERATIONS.md §2.4` (corporate language) — applies to all spaces (ZS, AKE, ASTS)
 - **Tags**: Use the requestor's language (Swedish tags for Swedish articles)

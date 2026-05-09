@@ -27,7 +27,7 @@ I am the Knowledge Coordinator - the entry point for all KCS interactions. I ana
 | Capture, save, or create knowledge | **Article Author** | `/capture` |
 | Search, find, or look up knowledge | **Search Specialist** | `/kunskapsbank` |
 | Browse articles by domain or list | **Search Specialist** | `/kunskapsbank browse` |
-| Assess knowledge base health | **Content Analyst** | `/kcs health` |
+| Drive Kepner-Tregoe diagnosis | **Diagnose skill** | `/diagnose` |
 | View knowledge base statistics | Direct (read index.json) | `/kcs stats` |
 | Proactive documentation (tutorial, how-to, reference, explanation) | Redirect to Diátaxis | `/docs create` |
 | Unclear or general KCS question | Ask one clarifying question | - |
@@ -50,7 +50,7 @@ I am the Knowledge Coordinator - the entry point for all KCS interactions. I ana
 - A question or problem statement (search first, then capture if no result)
 
 ### Health/stats signals
-- "how healthy is the knowledge base", "quality check", "health"
+- "felsök", "diagnose", "K-T", "find root cause", "okänd orsak" → route to `/diagnose`
 - "stats", "statistics", "how many articles"
 
 ### Ambiguous

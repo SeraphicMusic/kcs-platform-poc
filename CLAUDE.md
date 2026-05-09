@@ -27,13 +27,13 @@ When creating or modifying, always confirm principle alignment:
 
 KCS Platform is a **reactive** knowledge management system — knowledge is captured when problems are solved, not created proactively. For proactive documentation (tutorials, how-to guides, reference, explanations), use the [Diátaxis Platform](../diataxis-platform/CLAUDE.md).
 
-KCS captures, structures, reuses, and improves knowledge across all domains: health, economy, music, Claude Code patterns, and personal learnings.
+KCS captures, structures, reuses, and improves knowledge across the Crayon platform domains: Zendesk (ZS space), Atlassian user-facing (AKE), and Atlassian internal (ASTS).
 
 The platform follows the **KCS v6 methodology** with two loops:
 - **Solve Loop** (daily work): Capture, Structure, Reuse, Improve
 - **Evolve Loop** (periodic review): Content Health, Process Integration, Performance Assessment
 
-Articles are written in **Swedish** when the knowledge is user-facing. Platform code, schema, and documentation are in **English**.
+All KCS articles are written in **English** per `OPERATIONS.md §2.4` (corporate language). Platform code, schema, and documentation also in English.
 
 ---
 
@@ -192,15 +192,16 @@ agents read; the actual KB content is in Confluence.
 
 ## Domains
 
-Knowledge is organized by domain:
+Knowledge is organized by Confluence space, then sub-classified via domain
+tags from `taxonomy/kcs-domains.json`:
 
-| Domain | Description | Article Path |
-|--------|-------------|-------------|
-| `health` | Health, medical, wellness | `articles/health/` |
-| `economy` | Personal finance, budgeting | `articles/economy/` |
-| `music` | Music production, analysis | `articles/music/` |
-| `claude-code` | Claude Code patterns, workflows | `articles/claude-code/` |
-| `personal` | Personal learnings, misc | `articles/personal/` |
+| Domain | Primary space | Description |
+|--------|---------------|-------------|
+| `zendesk` | ZS | Zendesk product, agents, brands, triggers, automations |
+| `atlassian-user-facing` | AKE | End-user JSM portals, Confluence usage, Tempo time logging |
+| `atlassian-internal` | ASTS | Internal Jira/JSM/Confluence configuration & agent-platform admin |
+
+Articles live in Confluence — there are no local `articles/` folders.
 
 ---
 
@@ -208,23 +209,24 @@ Knowledge is organized by domain:
 
 | Command | Description |
 |---------|-------------|
-| `/kcs` | Main KCS command (capture/search/health/browse) |
+| `/kcs` | Main KCS command (capture/search/browse) |
 | `/capture` | Capture knowledge from current session |
 | `/kunskapsbank` | Search the knowledge base |
+| `/diagnose` | Drive Kepner-Tregoe Rational Process for non-trivial troubleshooting |
 
 ---
 
 ## Language Policy
 
+- **All KCS articles**: English (per `OPERATIONS.md §2.4` — corporate language)
 - **Platform code, schema, documentation**: English
-- **Article content**: Swedish by default (user-facing knowledge), English when the domain is technical (e.g., claude-code)
-- **Metadata keys and values**: English (domain names, state names, DDC codes)
+- **Metadata keys and values**: English (domain names, state names)
 
 ---
 
 ## Getting Started
 
 1. Read `PHILOSOPHY.md` to understand the KCS principles and core concepts
-2. Use `/capture` to save knowledge from any session
-3. Use `/kunskapsbank` to search existing articles
-4. Use `/kcs health` to assess knowledge base quality
+2. Use `/kcs search` (or `/kunskapsbank`) to find existing articles before solving
+3. Use `/kcs capture` (or `/capture`) to save new knowledge — pushes a draft to Confluence
+4. Use `/diagnose` for non-trivial troubleshooting (drives Kepner-Tregoe)

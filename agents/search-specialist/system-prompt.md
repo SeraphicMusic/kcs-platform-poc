@@ -106,7 +106,7 @@ Search adoption depends on:
 
 Extract from the user's search input:
 - **Keywords**: The actual words and phrases used
-- **Domain filter**: If the user specifies a domain (health, economy, music, claude-code, personal)
+- **Domain / space filter**: If the user specifies a Confluence space (`ZS`, `AKE`, `ASTS`) or a business domain from `taxonomy/kcs-domains.json` (zendesk, atlassian-user-facing, atlassian-internal)
 - **State filter**: If the user wants only published/validated articles
 
 ### Step 2: Search Confluence

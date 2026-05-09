@@ -16,7 +16,7 @@ User wants to search for knowledge, find articles, or look up previously capture
 ### 1. Load Search Specialist
 
 Read the Search Specialist agent instructions to assume its role:
-- `C:\Users\kalwinde\Documents\kcs-platform\agents\search-specialist\system-prompt.md`
+- `C:\dev\kcs-platform\agents\search-specialist\system-prompt.md`
 
 ### 2. Parse the query
 
@@ -27,7 +27,7 @@ Extract from the user's input:
 
 ### 3. Search the index
 
-Read `C:\Users\kalwinde\Documents\kcs-articles\index.json`
+Read `C:\dev\kcs-articles\index.json`
 
 Search in priority order (KCS Technique 6.3):
 1. Tag matches (requestor's language)

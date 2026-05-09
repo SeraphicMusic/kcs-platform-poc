@@ -170,12 +170,12 @@ See **[CONTENT-STANDARD.md](CONTENT-STANDARD.md)** for full state transition rul
 
 | Type | Path |
 |------|------|
-| Platform | `C:\Users\kalwinde\Documents\kcs-platform\` |
-| Articles | `C:\Users\kalwinde\Documents\kcs-articles\` |
-| Index | `C:\Users\kalwinde\Documents\kcs-articles\index.json` |
-| Health Reports | `C:\Users\kalwinde\Documents\kcs-articles\health-reports\` |
-| Diátaxis Platform | `C:\Users\kalwinde\Documents\diataxis-platform\` |
-| Diátaxis Documents | `C:\Users\kalwinde\Documents\diataxis-articles\` |
+| Platform | `C:\dev\kcs-platform\` |
+| Articles | `C:\dev\kcs-articles\` |
+| Index | `C:\dev\kcs-articles\index.json` |
+| Health Reports | `C:\dev\kcs-articles\health-reports\` |
+| Diátaxis Platform | `C:\dev\diataxis-platform\` |
+| Diátaxis Documents | `C:\dev\diataxis-articles\` |
 
 ---
 

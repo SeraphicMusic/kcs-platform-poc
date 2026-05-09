@@ -231,13 +231,13 @@ When creating or modifying an article, always update `index.json`:
 
 | Type | Path |
 |------|------|
-| Article store | `C:\Users\kalwinde\Documents\kcs-articles\articles\` |
-| Drafts | `C:\Users\kalwinde\Documents\kcs-articles\drafts\` |
-| Archive | `C:\Users\kalwinde\Documents\kcs-articles\archived\` |
-| Index | `C:\Users\kalwinde\Documents\kcs-articles\index.json` |
-| Schema | `C:\Users\kalwinde\Documents\kcs-platform\templates\article-schema.json` |
-| Template | `C:\Users\kalwinde\Documents\kcs-platform\templates\article-template.md` |
-| DDC Domains | `C:\Users\kalwinde\Documents\kcs-platform\taxonomy\kcs-domains.json` |
+| Article store | `C:\dev\kcs-articles\articles\` |
+| Drafts | `C:\dev\kcs-articles\drafts\` |
+| Archive | `C:\dev\kcs-articles\archived\` |
+| Index | `C:\dev\kcs-articles\index.json` |
+| Schema | `C:\dev\kcs-platform\templates\article-schema.json` |
+| Template | `C:\dev\kcs-platform\templates\article-template.md` |
+| DDC Domains | `C:\dev\kcs-platform\taxonomy\kcs-domains.json` |
 
 ---
 

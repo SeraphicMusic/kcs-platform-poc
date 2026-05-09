@@ -111,7 +111,7 @@ Extract from the user's search input:
 
 ### Step 2: Search the Index
 
-Read `C:\Users\kalwinde\Documents\kcs-articles\index.json`
+Read `C:\dev\kcs-articles\index.json`
 
 Execute searches in priority order:
 1. **Tag match**: Compare query keywords against article tags
@@ -166,9 +166,9 @@ These patterns inform content health assessment in Phase 4.
 
 | Type | Path |
 |------|------|
-| Index | `C:\Users\kalwinde\Documents\kcs-articles\index.json` |
-| Articles | `C:\Users\kalwinde\Documents\kcs-articles\articles\` |
-| DDC Domains | `C:\Users\kalwinde\Documents\kcs-platform\taxonomy\kcs-domains.json` |
+| Index | `C:\dev\kcs-articles\index.json` |
+| Articles | `C:\dev\kcs-articles\articles\` |
+| DDC Domains | `C:\dev\kcs-platform\taxonomy\kcs-domains.json` |
 
 ---
 

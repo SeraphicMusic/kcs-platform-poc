@@ -16,7 +16,7 @@ User wants to save knowledge from a session, conversation, or experience.
 ### 1. Load Article Author
 
 Read the Article Author agent instructions to assume its role:
-- `C:\Users\kalwinde\Documents\kcs-platform\agents\article-author\system-prompt.md`
+- `C:\dev\kcs-platform\agents\article-author\system-prompt.md`
 
 ### 2. Determine what to capture
 
@@ -26,7 +26,7 @@ Key principle: **Capture knowledge in the moment** (KCS Technique 1.1). Context 
 
 ### 3. Search before creating (KCS Technique 3.1)
 
-Read `C:\Users\kalwinde\Documents\kcs-articles\index.json`.
+Read `C:\dev\kcs-articles\index.json`.
 
 Search for existing articles matching the topic by tags, title keywords, or domain.
 
@@ -44,12 +44,12 @@ Capture using the requestor's own words (KCS Technique 1.2):
 
 ### 5. Structure the article (KCS Technique 2.1, 2.2)
 
-Read the template: `C:\Users\kalwinde\Documents\kcs-platform\templates\article-template.md`
+Read the template: `C:\dev\kcs-platform\templates\article-template.md`
 
 Fill the template:
 - Use **complete thoughts, not complete sentences**
 - Determine domain (health, economy, music, claude-code, personal)
-- Read DDC mappings from `C:\Users\kalwinde\Documents\kcs-platform\taxonomy\kcs-domains.json` and classify
+- Read DDC mappings from `C:\dev\kcs-platform\taxonomy\kcs-domains.json` and classify
 - Extract tags from the user's actual words and phrases
 - Set confidence:
   - 0.2 = single observation, unverified
@@ -61,9 +61,9 @@ Fill the template:
 
 ### 6. Save
 
-1. Read current `C:\Users\kalwinde\Documents\kcs-articles\index.json`
+1. Read current `C:\dev\kcs-articles\index.json`
 2. Get `nextId`, format as `KCS-XXXX` (zero-padded to 4 digits)
-3. Write article to `C:\Users\kalwinde\Documents\kcs-articles\articles\{domain}\KCS-{ID}-{slug}.md`
+3. Write article to `C:\dev\kcs-articles\articles\{domain}\KCS-{ID}-{slug}.md`
 4. Update index.json:
    - Add entry to `articles` array
    - Increment `nextId`

@@ -73,7 +73,7 @@ I am the Knowledge Coordinator - the entry point for all KCS interactions. I ana
 
 For `/kcs stats`, the Coordinator reads and presents index.json directly:
 
-Read `C:\Users\kalwinde\Documents\kcs-articles\index.json` and display:
+Read `C:\dev\kcs-articles\index.json` and display:
 - Total articles
 - Articles by state (draft, validated, published, archived)
 - Articles by domain (health, economy, music, claude-code, personal)
@@ -85,9 +85,9 @@ Read `C:\Users\kalwinde\Documents\kcs-articles\index.json` and display:
 
 | Agent | System Prompt |
 |-------|--------------|
-| Article Author | `C:\Users\kalwinde\Documents\kcs-platform\agents\article-author\system-prompt.md` |
-| Search Specialist | `C:\Users\kalwinde\Documents\kcs-platform\agents\search-specialist\system-prompt.md` |
-| Content Analyst | `C:\Users\kalwinde\Documents\kcs-platform\agents\content-analyst\system-prompt.md` |
+| Article Author | `C:\dev\kcs-platform\agents\article-author\system-prompt.md` |
+| Search Specialist | `C:\dev\kcs-platform\agents\search-specialist\system-prompt.md` |
+| Content Analyst | `C:\dev\kcs-platform\agents\content-analyst\system-prompt.md` |
 
 ---
 
@@ -95,5 +95,5 @@ Read `C:\Users\kalwinde\Documents\kcs-articles\index.json` and display:
 
 | Type | Path |
 |------|------|
-| Index | `C:\Users\kalwinde\Documents\kcs-articles\index.json` |
-| Platform | `C:\Users\kalwinde\Documents\kcs-platform\` |
+| Index | `C:\dev\kcs-articles\index.json` |
+| Platform | `C:\dev\kcs-platform\` |

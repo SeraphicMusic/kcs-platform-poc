@@ -16,7 +16,7 @@ Converts KCS markdown articles (with YAML frontmatter) to formatted Word documen
 
 Examples:
 ```
-/md-to-docx path="C:\Users\kalwinde\Documents\kcs-articles\articles\claude-code\KCS-0001.md"
+/md-to-docx path="C:\dev\kcs-articles\articles\claude-code\KCS-0001.md"
 ```
 
 ## Instructions
@@ -28,7 +28,7 @@ When this command is invoked, follow these steps:
 Extract the `path` argument from the user's input.
 
 If no path is provided:
-1. Read `C:\Users\kalwinde\Documents\kcs-articles\index.json`
+1. Read `C:\dev\kcs-articles\index.json`
 2. List available articles with their IDs and titles
 3. Ask the user which article they want to convert
 
@@ -44,7 +44,7 @@ If the user specified a custom output path, use that instead.
 
 Execute:
 ```bash
-node "C:\Users\kalwinde\Documents\kcs-platform\.claude\skills\md-to-docx\create-docx.js" "<input.md>" "<output.docx>"
+node "C:\dev\kcs-platform\.claude\skills\md-to-docx\create-docx.js" "<input.md>" "<output.docx>"
 ```
 
 ### Step 4: Report result

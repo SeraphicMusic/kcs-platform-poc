@@ -234,7 +234,7 @@ Articles live in Confluence — there is no local article store.
 | Type | Location |
 |------|----------|
 | Article store | Confluence spaces `ZS` (Zendesk), `AKE` (Atlassian users), `ASTS` (Atlassian internal) at `https://crayon-group.atlassian.net/wiki/` |
-| Drafts | Children of each space's "Draft articles" page (ZS parent ID: `2011037697`; AKE/ASTS to be discovered) |
+| Drafts | ZS: parent `2011037697` ("Draft articles"). ASTS: parent `512753748` ("Drafts - Atlassian Support Agents"). AKE: no draft hierarchy — author drafts under ASTS, then manually move/copy to AKE after review. |
 | Schema reference | `C:\dev\kcs-platform\templates\article-schema.json` (kept locally as the structure spec) |
 | Template | `C:\dev\kcs-platform\templates\article-template.md` |
 | DDC Domains | `C:\dev\kcs-platform\taxonomy\kcs-domains.json` |

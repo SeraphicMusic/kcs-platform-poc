@@ -99,27 +99,35 @@ Rules: complete thoughts not complete sentences; use the requestor's actual phra
 
 ### 8. Resolve parent page ID
 
-The new page must be a child of the space's "Draft articles" parent.
+The new page must be a child of the appropriate "Draft articles" parent.
 
-| Space | Draft parent ID |
-|-------|-----------------|
-| `ZS`  | `2011037697` |
-| `AKE` | (discover via `Search-DraftParent.ps1` — set up first time) |
-| `ASTS`| (discover via `Search-DraftParent.ps1` — set up first time) |
+| Space | Draft parent ID | Notes |
+|-------|-----------------|-------|
+| `ZS`  | `2011037697` | "Draft articles" parent in ZS |
+| `ASTS`| `512753748`  | "Drafts - Atlassian Support Agents" parent in ASTS |
+| `AKE` | use ASTS `512753748` | AKE has no draft hierarchy — it is the public space where reviewed content is published. Author the draft under ASTS Drafts; after review, **manually move or copy** the page to AKE. |
 
 ### 9. Create the draft in Confluence
 
-Show the formatted XHTML to the user for review, then create:
+Show the formatted XHTML to the user for review, then create. Note that
+for an AKE-bound article, the draft is created in **ASTS** (not AKE
+itself), so `-SpaceKey` is `ASTS` even when the final destination is AKE:
 
 ```powershell
+# ZS-bound article
 pwsh -NoProfile -File C:\dev\Atlassian-platform\scripts\confluence\New-KcsDraft.ps1 `
-    -Title '<Title>' `
-    -BodyXhtml '<XHTML body>' `
-    -SpaceKey '<ZS|AKE|ASTS>' `
-    -ParentId '<draft parent ID>'
+    -Title '<Title>' -BodyXhtml '<XHTML body>' -SpaceKey ZS -ParentId 2011037697
+
+# ASTS-bound or AKE-bound article (both drafted under ASTS Drafts)
+pwsh -NoProfile -File C:\dev\Atlassian-platform\scripts\confluence\New-KcsDraft.ps1 `
+    -Title '<Title>' -BodyXhtml '<XHTML body>' -SpaceKey ASTS -ParentId 512753748
 ```
 
 The script returns the new page ID, title, and URL.
+
+For AKE-bound articles, also tell the user that after review the page
+must be **manually moved or copied to AKE** (Confluence UI: Move page,
+or Copy page to a different space).
 
 ### 10. Confirm
 

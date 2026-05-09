@@ -88,6 +88,33 @@ Good: "Brand-flag missing on 7 user-records imported 2026-04-22"
 
 Refuse to proceed if the statement bundles multiple deviations.
 
+#### 3a.5. Search for prior diagnoses of the same symptom
+
+Run `/kcs search` automatically against the problem statement to surface
+existing articles that may already document the same deviation:
+
+```powershell
+pwsh -NoProfile -File C:\dev\Atlassian-platform\scripts\confluence\Search-KcsSpaces.ps1 `
+    -Spaces @('ZS','AKE','ASTS') `
+    -Terms @('<key noun from object>', '<key noun from deviation>')
+```
+
+Pick 2–4 keyword terms from the problem statement (the noun for the
+object + the verb/adjective describing the deviation; skip dates and
+counts). Show the user the search results before continuing.
+
+- **High-relevance match** — present the article URL. Ask: *"Är detta
+  samma diagnos? Om ja, hoppa till verifiering. Om symptomen är lika
+  men kontexten skiljer, fortsätt med IS / IS NOT — vi kan länka eller
+  förbättra artikeln efteråt."*
+- **No match** — proceed to IS / IS NOT. The lack of a hit is itself
+  data: a finding gap. Note the exact terms tried so the user can decide
+  whether the eventual article needs better Issue-section keywords for
+  next time (KCS Practice 4.1 — Reuse is Review).
+
+Don't skip this step even when you "feel" you know the cause — that's
+exactly the failure mode `/diagnose` exists to prevent.
+
 #### 3b. Specify IS / IS NOT (4 dimensions)
 
 Drive the user/agent through a table:

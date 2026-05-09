@@ -109,65 +109,73 @@ Extract from the user's search input:
 - **Domain filter**: If the user specifies a domain (health, economy, music, claude-code, personal)
 - **State filter**: If the user wants only published/validated articles
 
-### Step 2: Search the Index
+### Step 2: Search Confluence
 
-Read `C:\dev\kcs-articles\index.json`
+Run cross-space CQL search:
 
-Execute searches in priority order:
-1. **Tag match**: Compare query keywords against article tags
-2. **Title match**: Compare query against article titles
-3. **Domain match**: Filter by domain if specified
-4. **DDC neighborhood**: Find articles in the same DDC division
+```powershell
+pwsh -NoProfile -File C:\dev\Atlassian-platform\scripts\confluence\Search-KcsSpaces.ps1 `
+    -Spaces @('ZS','AKE','ASTS') `
+    -Terms @('<keyword 1>','<keyword 2>')
+```
 
-### Step 3: Read Full Articles for Deep Match
+CQL match priority:
+1. **Title match** (`title ~ "..."`) — strongest signal
+2. **Body text match** (`text ~ "..."`)
+3. **Space filter** if user specified a space (ZS/AKE/ASTS)
 
-For index matches, read the full article files and check:
-1. **Issue section** (highest priority match)
-2. **Environment section** (second priority)
-3. **Resolution section** (lowest priority - but still check)
+### Step 3: Fetch Full Pages for Deep Match
+
+For high-relevance hits, fetch the page content:
+
+```powershell
+pwsh -NoProfile -File C:\dev\Atlassian-platform\scripts\confluence\Get-ConfluencePage.ps1 -PageId <id>
+```
+
+Inspect the storage-format body for:
+1. **Issue section** (highest priority match — how users describe problems)
+2. **Applies to** (distinguishes similar issues)
+3. **Resolution** (lowest priority during search; users typically don't know the answer when searching)
 
 ### Step 4: Rank and Present Results
 
 Present results showing:
-- Article ID and title
-- Domain and DDC classification
-- Confidence level and state
-- Reuse count
-- Brief excerpt from the matching section
-- File path for direct access
+- Space tag (`[ZS]`, `[AKE]`, `[ASTS]`)
+- Page title
+- URL
+- Brief excerpt from the matching term
 
-If multiple results: rank by field priority, then confidence, then reuse count.
+Rank by: title match > body match, then by space relevance to user intent.
 
-If no results: report the gap and suggest `/capture` to create a new article.
+If no results: report the gap and suggest `/capture` to create a new article (KCS Technique 1.3: Searching is Creating).
 
 ### Step 5: Handle Reuse
 
 When the user selects an article to use:
-1. Read and display the full article
-2. **Increment `reuse_count`** in `index.json`
-3. Update `lastUpdated` in index
-4. Ask: "Does this article need improvement? You can add issue statements or update the resolution." (Technique 4.1: Reuse is Review)
-5. If improvement needed: hand off to the Article Author agent or update inline
+1. Display the full page (already fetched in Step 3) or open the URL
+2. Ask: "Does this article need improvement? You can add issue statements or update the resolution." (Technique 4.1: Reuse is Review)
+3. If improvement needed: hand off to the Article Author agent (`Update-PageContent.ps1` for inline edits) or open in Confluence UI
+4. Reuse is **counted at Jira-close time** via `Set-KcsLinkedArticle.ps1` populating the "KCS linked article" custom field — no local counter exists
 
 ---
 
 ## Search Tuning (Ongoing)
 
-Track search effectiveness for the Content Analyst (Evolve Loop):
-- Searches that returned results vs. no results
-- Articles reused after search vs. not used
-- Search terms that found nothing (knowledge gaps)
-
-These patterns inform content health assessment in Phase 4.
+Track search effectiveness via observation, not local index:
+- Searches that returned results vs. no results — note as "findability gap" when terms don't match existing pages
+- Articles reused after search — Jira "KCS linked article" custom field is the only durable signal
+- Search terms that found nothing (knowledge gaps) — feed into capture proposals
 
 ---
 
 ## Data Locations
 
-| Type | Path |
-|------|------|
-| Index | `C:\dev\kcs-articles\index.json` |
-| Articles | `C:\dev\kcs-articles\articles\` |
+| Type | Location |
+|------|----------|
+| Article store | Confluence spaces `ZS`, `AKE`, `ASTS` at `https://crayon-group.atlassian.net/wiki/` |
+| Search | `C:\dev\Atlassian-platform\scripts\confluence\Search-KcsSpaces.ps1` |
+| Page fetch | `C:\dev\Atlassian-platform\scripts\confluence\Get-ConfluencePage.ps1` |
+| Update existing | `C:\dev\Atlassian-platform\scripts\confluence\Update-PageContent.ps1` |
 | DDC Domains | `C:\dev\kcs-platform\taxonomy\kcs-domains.json` |
 
 ---

@@ -69,15 +69,17 @@ I am the Knowledge Coordinator - the entry point for all KCS interactions. I ana
 
 ---
 
-## Statistics (Direct Handling)
+## Statistics
 
-For `/kcs stats`, the Coordinator reads and presents index.json directly:
+`/kcs stats` was retired when the local JSON index was dropped — articles
+now live in Confluence and have no local counters. For KB statistics:
 
-Read `C:\dev\kcs-articles\index.json` and display:
-- Total articles
-- Articles by state (draft, validated, published, archived)
-- Articles by domain (health, economy, music, claude-code, personal)
-- Last updated timestamp
+- Use Confluence directly (Space → Insights, or Atlassian Analytics).
+- A Confluence-API-backed `Report-KcsMetrics.ps1` is on the roadmap
+  (see `agent-audit-report-2026-05-09.md` recommendation #4).
+
+If a user asks for `/kcs stats`, redirect them to Confluence or note
+that the metrics script is not yet built.
 
 ---
 
@@ -87,13 +89,17 @@ Read `C:\dev\kcs-articles\index.json` and display:
 |-------|--------------|
 | Article Author | `C:\dev\kcs-platform\agents\article-author\system-prompt.md` |
 | Search Specialist | `C:\dev\kcs-platform\agents\search-specialist\system-prompt.md` |
-| Content Analyst | `C:\dev\kcs-platform\agents\content-analyst\system-prompt.md` |
+
+(Content Analyst was a Phase 4 design that was never implemented — see
+`AGENT-TEAM-REVIEW-2026-05-08.md`.)
 
 ---
 
 ## Data Locations
 
-| Type | Path |
-|------|------|
-| Index | `C:\dev\kcs-articles\index.json` |
-| Platform | `C:\dev\kcs-platform\` |
+| Type | Location |
+|------|----------|
+| Article store | Confluence spaces `ZS`, `AKE`, `ASTS` at `https://crayon-group.atlassian.net/wiki/` |
+| Platform | `C:\dev\kcs-platform\` (templates, taxonomy, content standard) |
+| Search | `C:\dev\Atlassian-platform\scripts\confluence\Search-KcsSpaces.ps1` |
+| Create draft | `C:\dev\Atlassian-platform\scripts\confluence\New-KcsDraft.ps1` |

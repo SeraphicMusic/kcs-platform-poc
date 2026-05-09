@@ -39,27 +39,29 @@ Articles are written in **Swedish** when the knowledge is user-facing. Platform 
 
 ## Architecture: Platform vs Articles
 
-This system follows a **platform/instance** architecture:
+This system follows a **standards/store** architecture where the standards
+live locally and the store is Confluence:
 
 ```
 +-------------------------------------------------------------+
-|  PLATFORM (kcs-platform/ - shared framework)                 |
-|  Agents, workflows, templates, taxonomy, scripts             |
-|  Reusable - contains no personal knowledge data              |
+|  STANDARDS (kcs-platform/ - this repo)                       |
+|  Methodology (PHILOSOPHY, CONTENT-STANDARD, STYLE-GUIDE),    |
+|  taxonomy, templates, agent prompts, diagnostic framework    |
+|  No knowledge data — only how knowledge should be produced   |
 +------------------------------+------------------------------+
-                               | uses
+                               | governs
                                v
 +-------------------------------------------------------------+
-|  ARTICLES (kcs-articles/ - instance data)                    |
-|  Knowledge articles organized by domain                      |
-|  Personal knowledge base with index                          |
+|  STORE (Confluence: ZS / AKE / ASTS spaces)                  |
+|  All KCS articles live here. Search via Search-KcsSpaces.    |
+|  Capture via New-KcsDraft. Update via Update-PageContent.    |
 +-------------------------------------------------------------+
 ```
 
-**Why separate?**
-- Platform contains logic and structure, articles contain data
-- Clear separation of "system" vs "user knowledge"
-- Consistent with economy-coach-platform/household pattern
+**Why this split?**
+- Standards are versioned in git, evolve slowly, are read by every agent at session start.
+- Store is in Confluence where articles get found by humans and Atlassian search, not just by AI agents.
+- Reuse counts and lifecycle state are tracked at the Confluence/Jira layer (KCS linked article custom field), not in a parallel local index.
 
 ---
 
@@ -75,15 +77,13 @@ kcs-platform/
 |   +-- knowledge-coordinator/   # Entry point routing
 |   +-- article-author/          # Create, format, improve articles
 |   +-- search-specialist/       # Search, reuse, link articles
-|   +-- content-analyst/         # Content health & quality
 +-- workflows/
 |   +-- solve-loop.md
-|   +-- evolve-loop.md
+|   +-- evolve-loop.md           # (placeholder — Phase 4 not implemented)
 |   +-- article-lifecycle.md
 +-- templates/
 |   +-- article-schema.json
 |   +-- article-template.md
-|   +-- health-report.md
 +-- taxonomy/
 |   +-- kcs-domains.json
 +-- scripts/
@@ -99,8 +99,10 @@ Each agent has a specific role in the KCS methodology. Read their system prompts
 |-------|------|-----------|----------------|
 | **Knowledge Coordinator** | Routes to correct agent | Entry point | Does not handle knowledge directly |
 | **Article Author** | Creates/formats articles, coaches on capture quality | Capture, Structure, Improve | Schema compliance, DDC classification |
-| **Search Specialist** | Searches and ranks results, coaches on reuse habits | Reuse | Increments reuse count, prompts review |
-| **Content Analyst** | Health scores, quality audits | Evolve | Assessment only, does not modify articles |
+| **Search Specialist** | Searches and ranks results, coaches on reuse habits | Reuse | CQL search across ZS/AKE/ASTS, prompts review |
+
+(A Content Analyst for the Evolve Loop was specced but not implemented —
+see `AGENT-TEAM-REVIEW-2026-05-08.md`.)
 
 Coaching responsibilities (KCS Core Concept #9) are distributed across Article Author and Search Specialist rather than held by a separate Coach agent.
 
@@ -117,16 +119,19 @@ The daily workflow for knowledge management:
 
 ```
 1. CAPTURE
-   Session produces knowledge -> /capture -> draft article
+   Session produces knowledge -> /capture -> draft page in Confluence
+   (Search-KcsSpaces.ps1 first; New-KcsDraft.ps1 to create)
 
 2. STRUCTURE
-   Draft -> schema validation -> DDC classification -> validated
+   Draft -> reviewer validates against CONTENT-STANDARD -> "Validated"
+   parent in Confluence (manual move; no automation yet)
 
 3. REUSE
-   Question -> search index -> present article -> increment reuseCount
+   Question -> /search -> Search-KcsSpaces.ps1 -> present URL ->
+   on Jira close: Set-KcsLinkedArticle.ps1 records the reuse
 
 4. IMPROVE
-   Reuse + new info -> update article -> new version
+   Reuse + new info -> Update-PageContent.ps1 -> page version increments
 ```
 
 ## KCS Evolve Loop
@@ -168,14 +173,20 @@ See **[CONTENT-STANDARD.md](CONTENT-STANDARD.md)** for full state transition rul
 
 ## Data Locations
 
-| Type | Path |
-|------|------|
-| Platform | `C:\dev\kcs-platform\` |
-| Articles | `C:\dev\kcs-articles\` |
-| Index | `C:\dev\kcs-articles\index.json` |
-| Health Reports | `C:\dev\kcs-articles\health-reports\` |
-| Diátaxis Platform | `C:\dev\diataxis-platform\` |
-| Diátaxis Documents | `C:\dev\diataxis-articles\` |
+Articles live in Confluence — there is no local article store. The local
+`kcs-platform/` repo holds the standards and tooling references that
+agents read; the actual KB content is in Confluence.
+
+| Type | Location |
+|------|----------|
+| Platform (this repo) | `C:\dev\kcs-platform\` (CONTENT-STANDARD, STYLE-GUIDE, DIAGNOSTIC-FRAMEWORK, taxonomy, templates) |
+| Article store | Confluence spaces `ZS` (Zendesk), `AKE` (Atlassian users), `ASTS` (Atlassian internal) at `https://crayon-group.atlassian.net/wiki/` |
+| Search | `C:\dev\Atlassian-platform\scripts\confluence\Search-KcsSpaces.ps1` (CQL across all 3 spaces) |
+| Create draft | `C:\dev\Atlassian-platform\scripts\confluence\New-KcsDraft.ps1` (parameterized) |
+| Update existing | `C:\dev\Atlassian-platform\scripts\confluence\Update-PageContent.ps1` |
+| Page fetch | `C:\dev\Atlassian-platform\scripts\confluence\Get-ConfluencePage.ps1` |
+| Reuse tracking | Jira "KCS linked article" custom field via `C:\dev\Atlassian-platform\scripts\jira\Set-KcsLinkedArticle.ps1` |
+| Diátaxis Platform | `C:\dev\diataxis-platform\` (proactive doc framework — separate from KCS) |
 
 ---
 

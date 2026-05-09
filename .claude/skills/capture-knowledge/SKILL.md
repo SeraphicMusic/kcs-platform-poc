@@ -5,7 +5,8 @@ description: This skill should be used when the user asks to "capture knowledge"
 
 # Skill: Capture Knowledge
 
-Capture session knowledge as a structured KCS article following the KCS v6 Solve Loop.
+Capture session knowledge as a structured KCS article in Confluence.
+Implements KCS v6 Solve Loop steps 1.1–2.2.
 
 ## Trigger
 
@@ -13,9 +14,9 @@ User wants to save knowledge from a session, conversation, or experience.
 
 ## Process
 
-### 1. Load Article Author
+### 1. Load methodology
 
-Read the Article Author agent instructions to assume its role:
+Read the Article Author agent for KCS Solve-Loop role guidance:
 - `C:\dev\kcs-platform\agents\article-author\system-prompt.md`
 
 ### 2. Determine what to capture
@@ -24,61 +25,111 @@ If the user provided a description, use it. Otherwise, ask what knowledge they w
 
 Key principle: **Capture knowledge in the moment** (KCS Technique 1.1). Context cannot be recreated after the fact.
 
-### 3. Search before creating (KCS Technique 3.1)
+### 3. Determine target space
 
-Read `C:\dev\kcs-articles\index.json`.
+Pick the Confluence KB space based on the topic:
 
-Search for existing articles matching the topic by tags, title keywords, or domain.
+| Space key | Audience | Topics |
+|-----------|----------|--------|
+| `ZS` | Zendesk users | Zendesk product, agents, brands, triggers, automations |
+| `AKE` | Atlassian users | JSM portals, end-user how-tos, customer-facing Atlassian |
+| `ASTS` | Atlassian internal team | Internal admin, schemes, Jira config, Confluence mgmt |
 
-- **Match found**: Show the existing article and ask if the user wants to improve it (add issue statements, update resolution) rather than create a duplicate
-- **No match**: Proceed to create a new article
+If unclear, ask the user.
 
-### 4. Gather article content
+### 4. Search before creating (KCS Technique 3.1)
+
+Run the search script against the target space to surface duplicates:
+
+```powershell
+pwsh -NoProfile -File C:\dev\Atlassian-platform\scripts\confluence\Search-KcsSpaces.ps1 `
+    -Spaces @('<SPACE>') `
+    -Terms @('<keyword 1>', '<keyword 2>')
+```
+
+- **Match found:** show the existing page URL and ask if the user wants to improve it (add issue statements, update resolution) rather than create a duplicate
+- **No match:** proceed to create a new draft
+
+### 5. Gather article content
 
 Capture using the requestor's own words (KCS Technique 1.2):
 
-- **Issue**: The situation in the user's words - what they were trying to do or what wasn't working. Technical accuracy not required.
-- **Environment**: Functional context - tools, platforms, configurations. Must be technically precise.
-- **Resolution**: The answer or steps to resolve. Concise and actionable.
-- **Cause**: Underlying source (optional, for complex issues only)
+- **Issue** — the situation in the user's words. Technical accuracy not required.
+- **Applies to** — functional context (products, platforms, configurations). Must be technically precise.
+- **Resolution** — answer or steps. Concise and actionable. Sufficient to Solve.
+- **Cause** — underlying source (optional, complex issues only)
 
-### 5. Structure the article (KCS Technique 2.1, 2.2)
+Reference: `C:\dev\kcs-platform\templates\article-template.md`
 
-Read the template: `C:\dev\kcs-platform\templates\article-template.md`
+### 6. Pick DDC classification
 
-Fill the template:
-- Use **complete thoughts, not complete sentences**
-- Determine domain (health, economy, music, claude-code, personal)
-- Read DDC mappings from `C:\dev\kcs-platform\taxonomy\kcs-domains.json` and classify
-- Extract tags from the user's actual words and phrases
-- Set confidence:
-  - 0.2 = single observation, unverified
-  - 0.4 = personal experience, verified once
-  - 0.6 = multi-source or specialist-validated
-  - 0.8 = multi-specialist consensus
-- Set review_date to 90 days from today
-- Generate file slug: lowercase, hyphenated, max 40 chars
+Read DDC mappings from `C:\dev\kcs-platform\taxonomy\kcs-domains.json` and classify the article into one domain (e.g., `claude-code`, `personal`, etc.). Note: the personal-domain set is for Kalle's private KB, not Crayon-team knowledge — for Zendesk/Atlassian articles, the space (ZS/AKE/ASTS) is the primary classifier.
 
-### 6. Save
+### 7. Format storage-format XHTML body
 
-1. Read current `C:\dev\kcs-articles\index.json`
-2. Get `nextId`, format as `KCS-XXXX` (zero-padded to 4 digits)
-3. Write article to `C:\dev\kcs-articles\articles\{domain}\KCS-{ID}-{slug}.md`
-4. Update index.json:
-   - Add entry to `articles` array
-   - Increment `nextId`
-   - Update `stats.total`, `stats.byState.draft`, `stats.byDomain.{domain}`
-   - Set `lastUpdated` to current ISO timestamp
-5. Write updated index
+Build the body as Confluence storage-format XHTML:
 
-### 7. Confirm
+```xhtml
+<h2>Issue</h2>
+<p>...</p>
+
+<h2>Applies to</h2>
+<ul>
+<li>Product / platform statements (true before AND after resolution)</li>
+</ul>
+
+<h2>Resolution</h2>
+<p>...</p>
+
+<h2>Cause</h2>
+<p>...</p>
+
+<h2>Metadata</h2>
+<ul>
+<li><strong>Source case:</strong> CGIT-XXXXX (if applicable)</li>
+<li><strong>Status:</strong> Draft</li>
+<li><strong>Confidence:</strong> Initial / Validated / Multi-specialist</li>
+</ul>
+```
+
+Rules: complete thoughts not complete sentences; use the requestor's actual phrasing in Issue.
+
+### 8. Resolve parent page ID
+
+The new page must be a child of the space's "Draft articles" parent.
+
+| Space | Draft parent ID |
+|-------|-----------------|
+| `ZS`  | `2011037697` |
+| `AKE` | (discover via `Search-DraftParent.ps1` — set up first time) |
+| `ASTS`| (discover via `Search-DraftParent.ps1` — set up first time) |
+
+### 9. Create the draft in Confluence
+
+Show the formatted XHTML to the user for review, then create:
+
+```powershell
+pwsh -NoProfile -File C:\dev\Atlassian-platform\scripts\confluence\New-KcsDraft.ps1 `
+    -Title '<Title>' `
+    -BodyXhtml '<XHTML body>' `
+    -SpaceKey '<ZS|AKE|ASTS>' `
+    -ParentId '<draft parent ID>'
+```
+
+The script returns the new page ID, title, and URL.
+
+### 10. Confirm
 
 Report to the user:
-- Article ID and title
-- Domain and DDC classification
-- Tags
-- Confidence level
-- File path
-- Next review date
+- Page URL
+- Title
+- Space
+- Page ID
+- Reminder to validate (move to "Validated" parent and bump confidence) once the draft has been reviewed in production use
 
-Remind: "If the issue is worth solving, it is worth saving." (KCS Technique 1.3)
+Reminder: "If the issue is worth solving, it is worth saving." (KCS Technique 1.3)
+
+## Notes
+
+- **No local article store.** Articles live in Confluence ZS/AKE/ASTS — there is no `c:\dev\kcs-articles\` index. Search via Search-KcsSpaces.ps1; capture via New-KcsDraft.ps1.
+- **Reuse tracking** happens when a Jira issue is closed with `Set-KcsLinkedArticle.ps1` populating the "KCS linked article" custom field — not via local counters.

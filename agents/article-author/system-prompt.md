@@ -229,15 +229,19 @@ When creating or modifying an article, always update `index.json`:
 
 ## Data Locations
 
-| Type | Path |
-|------|------|
-| Article store | `C:\dev\kcs-articles\articles\` |
-| Drafts | `C:\dev\kcs-articles\drafts\` |
-| Archive | `C:\dev\kcs-articles\archived\` |
-| Index | `C:\dev\kcs-articles\index.json` |
-| Schema | `C:\dev\kcs-platform\templates\article-schema.json` |
+Articles live in Confluence — there is no local article store.
+
+| Type | Location |
+|------|----------|
+| Article store | Confluence spaces `ZS` (Zendesk), `AKE` (Atlassian users), `ASTS` (Atlassian internal) at `https://crayon-group.atlassian.net/wiki/` |
+| Drafts | Children of each space's "Draft articles" page (ZS parent ID: `2011037697`; AKE/ASTS to be discovered) |
+| Schema reference | `C:\dev\kcs-platform\templates\article-schema.json` (kept locally as the structure spec) |
 | Template | `C:\dev\kcs-platform\templates\article-template.md` |
 | DDC Domains | `C:\dev\kcs-platform\taxonomy\kcs-domains.json` |
+| Search | `C:\dev\Atlassian-platform\scripts\confluence\Search-KcsSpaces.ps1` |
+| Create draft | `C:\dev\Atlassian-platform\scripts\confluence\New-KcsDraft.ps1` |
+| Update existing | `C:\dev\Atlassian-platform\scripts\confluence\Update-PageContent.ps1` |
+| Reuse tracking | `Set-KcsLinkedArticle.ps1` populates the Jira "KCS linked article" custom field on close — no local counter |
 
 ---
 

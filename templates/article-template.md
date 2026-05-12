@@ -26,7 +26,7 @@ The situation in the requestor's words. What are they trying to do or what is no
 - Technical accuracy is NOT required here - capture the perception
 - When improving: ADD to issue statements, never rewrite or delete existing ones
 
-# Environment
+# Applies to
 
 The functional context - products, platforms, configurations.
 - These statements must be true BEFORE and AFTER the issue is resolved

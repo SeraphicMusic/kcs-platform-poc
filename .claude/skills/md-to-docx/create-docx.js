@@ -123,7 +123,6 @@ function createMetadataTable(meta) {
     ['ID', meta.id || ''],
     ['State', meta.state || ''],
     ['Domain', meta.domain || ''],
-    ['DDC', `${meta.ddc_code || ''} — ${meta.ddc_label || ''}`],
     ['Confidence', String(meta.confidence ?? '')],
     ['Tags', Array.isArray(meta.tags) ? meta.tags.join(', ') : ''],
     ['Created', meta.created || ''],

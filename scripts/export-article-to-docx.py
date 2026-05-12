@@ -33,7 +33,6 @@ def add_metadata_table(doc, meta):
         ("ID", meta.get("id", "")),
         ("State", meta.get("state", "")),
         ("Domain", meta.get("domain", "")),
-        ("DDC", f'{meta.get("ddc_code", "")} — {meta.get("ddc_label", "")}'),
         ("Confidence", str(meta.get("confidence", ""))),
         ("Tags", ", ".join(meta.get("tags", []))),
         ("Created", meta.get("created", "")),

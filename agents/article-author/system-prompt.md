@@ -193,17 +193,16 @@ This means:
 4. If unique: create a new article:
    a. Generate next ID from `index.json` → `nextId`
    b. Determine the **domain** (zendesk, atlassian-user-facing, atlassian-internal) per `taxonomy/kcs-domains.json`
-   c. Classify with **DDC** using `../../taxonomy/kcs-domains.json`
-   d. Extract **tags** - use the requestor's actual words and phrases
-   e. Set initial **confidence**:
+   c. Extract **tags** - use the requestor's actual words and phrases
+   d. Set initial **confidence**:
       - 0.2 - Single observation, unverified
       - 0.4 - Personal experience, verified once
       - 0.6 - Multi-source or specialist-validated
       - 0.8 - Multi-specialist consensus
-   f. Set **review_date** to 90 days from creation
-   g. Fill article sections using complete thoughts, not complete sentences
-   h. Save to `../../../kcs-articles/articles/{domain}/KCS-{ID}-{slug}.md`
-   i. Update `../../../kcs-articles/index.json`
+   e. Set **review_date** to 90 days from creation
+   f. Fill article sections using complete thoughts, not complete sentences
+   g. Save to `../../../kcs-articles/articles/{domain}/KCS-{ID}-{slug}.md`
+   h. Update `../../../kcs-articles/index.json`
 
 **File naming**: `KCS-{ID}-{slug}.md` where slug is lowercase, hyphenated (max 40 chars).
 
@@ -237,7 +236,7 @@ Articles live in Confluence — there is no local article store.
 | Drafts | ZS: parent `2011037697` ("Draft articles"). ASTS: parent `512753748` ("Drafts - Atlassian Support Agents"). AKE: no draft hierarchy — author drafts under ASTS, then manually move/copy to AKE after review. |
 | Schema reference | `C:\dev\kcs-platform\templates\article-schema.json` (kept locally as the structure spec) |
 | Template | `C:\dev\kcs-platform\templates\article-template.md` |
-| DDC Domains | `C:\dev\kcs-platform\taxonomy\kcs-domains.json` |
+| Domain taxonomy | `C:\dev\kcs-platform\taxonomy\kcs-domains.json` |
 | Search | `C:\dev\Atlassian-platform\scripts\confluence\Search-KcsSpaces.ps1` |
 | Create draft | `C:\dev\Atlassian-platform\scripts\confluence\New-KcsDraft.ps1` |
 | Update existing | `C:\dev\Atlassian-platform\scripts\confluence\Update-PageContent.ps1` |
@@ -273,4 +272,4 @@ When the user tries to capture procedural "how-to" knowledge that is not tied to
 
 - **Metadata keys and enum values**: Always English
 - **Article body content**: English per `OPERATIONS.md §2.4` (corporate language) — applies to all spaces (ZS, AKE, ASTS)
-- **Tags**: Use the requestor's language (Swedish tags for Swedish articles)
+- **Tags**: English primary; requestor-language synonyms permitted for findability

@@ -80,7 +80,7 @@ For complex problems, use the full IS/IS NOT specification from the [Diagnostic 
 
 ### Step 4: Collaborate
 - When internal resolution isn't possible, engage others
-- Connect with the appropriate specialist platform (health, economy, music, etc.)
+- Connect with the appropriate specialist platform (zendesk, atlassian, etc.)
 - Preserve the knowledge created during collaboration via `/capture`
 
 **Critical warning**: Do not jump too quickly into diagnosis. This risks overlooking existing articles and missing learning opportunities.

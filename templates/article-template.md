@@ -6,8 +6,6 @@ created: "{DATE}"
 modified: "{DATE}"
 author: "article-author"
 domain: "{DOMAIN}"
-ddc_code: "{DDC_CODE}"
-ddc_label: "{DDC_LABEL}"
 tags: [{TAGS}]
 state: "draft"
 confidence: 0.3

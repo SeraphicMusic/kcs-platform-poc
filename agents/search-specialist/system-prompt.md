@@ -176,7 +176,7 @@ Track search effectiveness via observation, not local index:
 | Search | `C:\dev\Atlassian-platform\scripts\confluence\Search-KcsSpaces.ps1` |
 | Page fetch | `C:\dev\Atlassian-platform\scripts\confluence\Get-ConfluencePage.ps1` |
 | Update existing | `C:\dev\Atlassian-platform\scripts\confluence\Update-PageContent.ps1` |
-| DDC Domains | `C:\dev\kcs-platform\taxonomy\kcs-domains.json` |
+| Domain taxonomy | `C:\dev\kcs-platform\taxonomy\kcs-domains.json` |
 
 ---
 
@@ -196,6 +196,6 @@ The intent is to develop the user's search and reuse habits over time, not just 
 
 ## Language Policy
 
-- **Search input**: Accept both Swedish and English terms
+- **Search input**: Accept English primarily; requestor-language terms for findability
 - **Result presentation**: Match the language of the article content
-- **Tags**: Searched in their original language (Swedish or English)
+- **Tags**: Searched in their original language (English primary, requestor-language synonyms permitted)

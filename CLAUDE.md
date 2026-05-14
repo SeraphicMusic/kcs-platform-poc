@@ -98,7 +98,7 @@ Each agent has a specific role in the KCS methodology. Read their system prompts
 | Agent | Role | KCS Phase | Key Constraint |
 |-------|------|-----------|----------------|
 | **Knowledge Coordinator** | Routes to correct agent | Entry point | Does not handle knowledge directly |
-| **Article Author** | Creates/formats articles, coaches on capture quality | Capture, Structure, Improve | Schema compliance, DDC classification |
+| **Article Author** | Creates/formats articles, coaches on capture quality | Capture, Structure, Improve | Schema compliance, domain and tag classification |
 | **Search Specialist** | Searches and ranks results, coaches on reuse habits | Reuse | CQL search across ZS/AKE/ASTS, prompts review |
 
 (A Content Analyst for the Evolve Loop was specced but not implemented —
@@ -107,9 +107,14 @@ see `AGENT-TEAM-REVIEW-2026-05-08.md`.)
 Coaching responsibilities (KCS Core Concept #9) are distributed across Article Author and Search Specialist rather than held by a separate Coach agent.
 
 ### Agent Files
-- `agents/{agent-name}/system-prompt.md` - Core instructions
-- `agents/{agent-name}/protocols/*.md` - Specific procedures
-- `agents/{agent-name}/templates/*.md` - Output templates
+
+KCS agents are **methodology prompts loaded by skills**, not Claude Code `subagent_type`s. There is intentionally no `.claude/agents/` shim and no `SPEC.md` — these aren't agents Kalle spawns via the Agent tool. They are content libraries that skills (`/kcs capture`, `/kcs search`, `/kcs router`) Read at runtime to adopt the right persona for a given KCS phase.
+
+- `agents/{agent-name}/system-prompt.md` — Core instructions, loaded by skills via Read
+- `agents/{agent-name}/protocols/*.md` — Specific procedures referenced from system-prompts
+- `agents/{agent-name}/templates/*.md` — Output templates
+
+**Contrast with Atlassian-platform / Zendesk-platform**: those repos use a two-tier layout (`.claude/agents/<name>.md` shim + `agents/<name>/{SPEC,system-prompt}.md` content) because their specialists are spawned daily as `subagent_type`s from Kalle's session. KCS agents are not — they're methodology personae adopted by skills, so the shim/SPEC tier would be dead weight here.
 
 ---
 

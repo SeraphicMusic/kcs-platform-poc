@@ -193,7 +193,7 @@ Health Score:
 ### What Agents MUST Do
 
 1. **Search before creating** - Always check for existing articles first (Core Concept #6)
-2. **Classify with DDC** - Every article gets a DDC code (Core Concept #8)
+2. **Classify with domain and tags** - Every article carries a domain and findable tags (Core Concept #8)
 3. **Set confidence honestly** - Don't inflate confidence without evidence (Principle #4)
 4. **Track reuse** - Increment reuseCount when an article is referenced (Core Concept #10)
 5. **Maintain changelog** - Document every article modification (Core Concept #5)

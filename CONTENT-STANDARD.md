@@ -210,7 +210,6 @@ Metadata provides the organizational perspective on each article. All metadata k
 | `title` | string | Descriptive article title | `"VPN connection fails after Windows update"` |
 | `state` | enum | Lifecycle state (see Article States) | `"validated"` |
 | `domain` | enum | Knowledge domain | `"claude-code"` |
-| `ddc` | string | Dewey Decimal Classification code | `"004.678"` |
 | `tags` | string[] | Findability keywords in the requestor's language | `["VPN", "anslutning", "Windows"]` |
 | `confidence` | float | Confidence score 0.0–1.0 | `0.6` |
 | `created` | ISO 8601 date | Article creation date | `"2025-03-15"` |
@@ -234,7 +233,7 @@ Metadata provides the organizational perspective on each article. All metadata k
 
 1. **State transitions** follow the confidence lifecycle defined in Article States
 2. **Confidence scores** are set based on evidence (see Article Author system prompt for scoring rubric)
-3. **Tags** use the requestor's language — Swedish tags for Swedish articles, English for English articles
+3. **Tags** follow article language (English primary); requestor-language synonyms permitted for findability
 4. **Review dates** are automatically set to 90 days from creation; reset on each major update
 5. **Reuse count** increments each time an article is presented as a search result and confirmed relevant
 6. **Audience** defaults to `internal`; moves to `shared` only after reaching Validated state

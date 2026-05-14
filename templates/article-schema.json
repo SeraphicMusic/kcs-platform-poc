@@ -33,21 +33,12 @@
     },
     "author": {
       "type": "string",
-      "description": "Original author or source agent (e.g., article-author, health-coach-platform/physiotherapist)"
+      "description": "Original author or source agent (e.g., article-author, zendesk-specialist)"
     },
     "domain": {
       "type": "string",
-      "enum": ["health", "economy", "music", "claude-code", "personal"],
+      "enum": ["zendesk", "atlassian-user-facing", "atlassian-internal"],
       "description": "Knowledge domain"
-    },
-    "ddc_code": {
-      "type": "string",
-      "pattern": "^\\d{3}(\\.\\d+)?$",
-      "description": "Dewey Decimal Classification code from Taxonomist"
-    },
-    "ddc_label": {
-      "type": "string",
-      "description": "Human-readable DDC label"
     },
     "tags": {
       "type": "array",
@@ -85,7 +76,7 @@
     },
     "source_platform": {
       "type": "string",
-      "description": "Platform that generated this knowledge (e.g., health-coach-platform)"
+      "description": "Platform that generated this knowledge (e.g., Zendesk, JSM, Confluence)"
     },
     "related_articles": {
       "type": "array",

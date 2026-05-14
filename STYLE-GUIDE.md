@@ -261,13 +261,15 @@ Idioms do not translate and confuse non-native readers.
 | "Up and running" | "Running" or "Operational" |
 | "At the end of the day" | (remove — it adds nothing) |
 
-### Swedish/English Considerations
+### Localization considerations
 
-This platform produces articles in both Swedish and English:
-- Reference UI elements in English (the language they appear in the product), with Swedish translation in parentheses where a common Swedish term exists
-- Use ISO 8601 date format: **YYYY-MM-DD** (e.g., 2025-03-15) — standard in both Swedish and international contexts
-- Currency: write "SEK" or "kr" after the amount, not before
-- Decimal separator: comma in Swedish (1 234,56 kr), period in English ($1,234.56)
+This platform produces articles in **English** (Crayon corporate language, per `OPERATIONS.md §2.4`). However, requestor-facing context may include localization:
+
+- Reference UI elements in English (the language they appear in the product); add a parenthetical local term where one exists in the requestor's environment
+- Use ISO 8601 date format: **YYYY-MM-DD** (e.g., 2025-03-15)
+- Currency: write the ISO code (SEK, USD, EUR) after the amount, not before
+- Decimal separator: period in English documentation (1,234.56)
+- `verbatim_quotes` frontmatter array preserves original-language phrases from the requestor for findability (per kcs-articles `metadata` policy)
 
 ### Translation Readiness
 

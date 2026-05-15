@@ -37,7 +37,7 @@
     },
     "domain": {
       "type": "string",
-      "enum": ["zendesk", "atlassian-user-facing", "atlassian-internal"],
+      "enum": ["zendesk", "atlassian-user-facing", "atlassian-internal", "crayon-support"],
       "description": "Knowledge domain"
     },
     "tags": {
